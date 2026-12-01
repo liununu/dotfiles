@@ -7,15 +7,11 @@ return {
         enabled = true,
         backend = "tmux",
       },
-    },
-  },
-  keys = {
-    {
-      "<leader>aa",
-      function()
-        require("sidekick.cli").toggle({ name = "opencode", focus = true })
-      end,
-      desc = "Sidekick Toggle opencode",
+      tools = {
+        antigravity = {
+          cmd = { "agy" },
+        },
+      },
     },
   },
 }
