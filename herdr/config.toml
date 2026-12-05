@@ -4,8 +4,34 @@ onboarding = false
 name = "terminal"
 auto_switch = false
 
+[keys]
+split_vertical = ["prefix+v", "prefix+|"]
+
 [ui]
 status_indicators = "symbols"
+sidebar_start_collapsed = true
+sidebar_collapsed_mode = "hidden"
+tab_bar_position = "bottom"
+hide_tab_bar_when_single_tab = true
+prompt_new_tab_name = false
 
 [ui.toast]
 delivery = "system"
+
+[[keys.command]]
+key = "prefix+space"
+type = "plugin_action"
+command = "herdr.palette.toggle"
+description = "command palette"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "herdr.palette.attend"
+description = "go to the next agent that is blocked or done"
+
+[[keys.command]]
+key = "prefix+u"
+type = "plugin_action"
+command = "herdr.palette.back"
+description = "go back to where the palette last took you"

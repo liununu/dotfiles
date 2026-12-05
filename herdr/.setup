@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v herdr >/dev/null 2>&1; then
+  echo "herdr not found. Install it first: brew install herdr" >&2
+  exit 1
+fi
+
+installed_plugins() {
+  herdr plugin list 2>/dev/null || true
+}
+
+install_plugin() {
+  local id="$1" source="$2"
+  shift 2
+
+  if installed_plugins | grep -q "^- ${id} "; then
+    echo "${id} already installed"
+  else
+    herdr plugin install "$source" "$@" --yes
+  fi
+}
+
+install_plugin herdr.auto-title kryptamine/herdr-auto-title --ref stable
+install_plugin herdr.palette vika2603/herdr-palette
+
+# Auto Title starts together with the herdr server.
+# Start it now too when a server already runs.
+herdr plugin action invoke herdr.auto-title.restart >/dev/null 2>&1 || true
